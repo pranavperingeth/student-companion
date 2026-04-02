@@ -26,5 +26,14 @@ def init_db():
         )
     """)
 
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS timetable (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        day TEXT NOT NULL,
+        slot TEXT NOT NULL,
+        subject TEXT NOT NULL
+    )
+    """)
+
     conn.commit()
     conn.close()
